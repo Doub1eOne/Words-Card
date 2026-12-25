@@ -14,9 +14,9 @@ import shutil
 import html
 import glob
 
-EPUB = r"D:\Doc\IELTS\IELTS Vocabulary 7298.epub"
-ATLAS = r"D:\Doc\IELTS\word-atlas.json"
-APP = r"D:\App\Words Card"
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EPUB = os.path.join(APP, "source", "IELTS Vocabulary 7298.epub")
+ATLAS = os.path.join(APP, "source", "word-atlas.json")
 DATA = os.path.join(APP, "data")
 
 

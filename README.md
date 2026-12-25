@@ -6,7 +6,7 @@
 - 6 个难度章节 + 19 个主题索引，顺序与原书一致
 - 前端零依赖（原生 HTML/CSS/JS），后端只用 Python 标准库
 
-> 词库来源与版权说明：本项目的词条数据来自开源词库 [designfuchen/word-atlas](https://github.com/designfuchen/word-atlas)，在此基础上整理成章节与主题结构。词库内容归原作者所有，使用时请遵守该仓库的许可条款。
+> 词库来源与版权说明：本项目的词条数据来自开源词库 [designfuchen/word-atlas](https://github.com/designfuchen/word-atlas)，在此基础上整理成章节与主题结构。词库内容归原作者所有，使用时请遵守该仓库的许可条款。生成 `data/` 用的原书与词库源文件随仓库放在 `source/` 目录，仅供本地重新生成数据使用。
 
 ---
 
@@ -94,6 +94,9 @@ Words Card/
 ├─ data/index.json         7298 词轻量索引（查词/搜索/主题索引）
 ├─ data/cards/c1..c6.json  各章完整词卡数据
 ├─ data/custom.json        我的词卡（Ollama 创建的，不入库）
+├─ source/                 源数据（生成 data/ 的原料）
+│  ├─ IELTS Vocabulary 7298.epub   词条原书
+│  └─ word-atlas.json              word-atlas 词库（补近义/反义/提示）
 ├─ tools/start-card.ps1    启动逻辑（找 Python、后台拉起、探活、开浏览器）
 ├─ tools/stop-card.ps1     停止逻辑（按 runtime.json 里的 pid 结束）
 └─ tools/build_data.py     从 EPUB + word-atlas.json 重新生成 data/
@@ -115,9 +118,8 @@ Words Card/
 
 `data/` 已随仓库提供，一般不需要重跑。若要改源书再生成：
 
-1. 准备 `IELTS Vocabulary 7298.epub` 与 [word-atlas](https://github.com/designfuchen/word-atlas) 的 `word-atlas.json`
-2. 修改 `tools/build_data.py` 顶部的三个路径常量（`EPUB`、`ATLAS`、`APP`）
-3. 运行：
+1. 源数据已在 `source/` 目录：`IELTS Vocabulary 7298.epub` 与 [word-atlas](https://github.com/designfuchen/word-atlas) 的 `word-atlas.json`
+2. 直接运行（脚本会自动定位同级的 `source/` 与 `data/`）：
 
 ```bash
 python tools/build_data.py

@@ -1,0 +1,14 @@
+# 运行时状态（pid / 端口 / python 路径）
+runtime.json
+
+# 个人词卡数据
+data/custom.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 系统
+.DS_Store
+Thumbs.db
